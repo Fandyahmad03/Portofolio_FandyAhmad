@@ -30,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth">
       <body className={inter.className}>
         <LanguageProvider>
           <AOSProvider>{children}</AOSProvider>
