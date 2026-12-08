@@ -458,8 +458,12 @@ export default function Home() {
             <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">
               {language === "id" ? "Punya ide atau ingin berdiskusi?" : "Have an idea or want to talk?"}
             </h2>
-            <Link href="/contact" className="inline-flex w-fit rounded-full bg-gradient-to-r from-[#5678e8] to-[#4261ca] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/40 transition hover:brightness-110">
-              {language === "id" ? "Hubungi saya" : "Contact me"} <span aria-hidden="true">↗</span>
+            <Link href="/contact" className="inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-[#5678e8] to-[#4261ca] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/40 transition hover:brightness-110">
+              {language === "id" ? "Hubungi saya" : "Contact me"}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
             </Link>
           </div>
         </div>
