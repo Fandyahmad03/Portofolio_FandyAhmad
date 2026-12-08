@@ -1584,7 +1584,7 @@ const Lanyard = ({
         return;
       }
       toPointer(event.touches[0]);
-      if (pickCard() && window.innerWidth >= 768) event.preventDefault();
+      if (pickCard()) event.preventDefault();
     };
 
     const onClick = (event: MouseEvent) => {

@@ -3707,8 +3707,7 @@ body > * {
   .lanyard-card-container,
   .lanyard-viewport,
   .lanyard-viewport canvas,
-  .lanyard-card,
-  .lanyard-realistic-card-wrap {
+  .lanyard-card {
     touch-action: pan-y;
   }
 
