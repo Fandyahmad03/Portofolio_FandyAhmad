@@ -131,12 +131,14 @@ export default function Home() {
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
               </Link>
-              <Link href="/contact" className="hero-btn-secondary">
-                <span>{language === "id" ? "Hubungi Saya" : "Get in touch"}</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                </svg>
-              </Link>
+              <a
+                href="/fandy-ahmad-febrian-cv.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-btn-secondary"
+              >
+                <span>{language === "id" ? "Lihat CV" : "View my CV"}</span>
+              </a>
             </div>
 
             {/* Find me Social Links */}
