@@ -45,44 +45,52 @@ function buildContactEmailHtml({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   </head>
-  <body style="margin: 0; padding: 32px 16px; background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #111827;">
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width: 560px; margin: 0 auto;">
+  <body style="margin: 0; padding: 28px 14px; background-color: #f4f5f7; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #0f172a;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width: 560px; margin: 0 auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
       <tr>
-        <td style="padding-bottom: 20px; border-bottom: 1px solid #e5e7eb;">
-          <p style="margin: 0 0 6px; font-size: 12px; color: #6b7280;">
-            fandyahmad.vercel.app
+        <td style="height: 4px; background-color: #4f6ef7; font-size: 0; line-height: 0;">&nbsp;</td>
+      </tr>
+      <tr>
+        <td style="padding: 24px 28px 18px;">
+          <p style="margin: 0 0 6px; font-size: 12px; font-weight: 600; color: #4f6ef7; letter-spacing: 0.04em;">
+            FANDYAHMAD.VERCEL.APP
           </p>
-          <h1 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 600; color: #111827;">
+          <h1 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 700; color: #0f172a;">
             Pesan baru dari ${safeName}
           </h1>
         </td>
       </tr>
       <tr>
-        <td style="padding: 20px 0; border-bottom: 1px solid #e5e7eb;">
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="font-size: 14px; line-height: 1.6;">
+        <td style="padding: 0 28px 20px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13.5px;">
             <tr>
-              <td style="padding: 3px 0; width: 72px; color: #6b7280; vertical-align: top;">Dari</td>
-              <td style="padding: 3px 0; color: #111827; font-weight: 500;">${safeName}</td>
+              <td style="padding: 10px 14px; border-bottom: 1px solid #e2e8f0; width: 76px; color: #64748b; font-weight: 500;">Nama</td>
+              <td style="padding: 10px 14px; border-bottom: 1px solid #e2e8f0; color: #0f172a; font-weight: 600;">${safeName}</td>
             </tr>
             <tr>
-              <td style="padding: 3px 0; width: 72px; color: #6b7280; vertical-align: top;">Email</td>
-              <td style="padding: 3px 0;">
-                <a href="mailto:${safeEmail}" style="color: #2563eb; text-decoration: none;">${safeEmail}</a>
+              <td style="padding: 10px 14px; border-bottom: 1px solid #e2e8f0; color: #64748b; font-weight: 500;">Email</td>
+              <td style="padding: 10px 14px; border-bottom: 1px solid #e2e8f0;">
+                <a href="mailto:${safeEmail}" style="color: #4f6ef7; text-decoration: none; font-weight: 500;">${safeEmail}</a>
               </td>
             </tr>
             <tr>
-              <td style="padding: 3px 0; width: 72px; color: #6b7280; vertical-align: top;">Waktu</td>
-              <td style="padding: 3px 0; color: #4b5563;">${safeSentAt} WIB</td>
+              <td style="padding: 10px 14px; color: #64748b; font-weight: 500;">Waktu</td>
+              <td style="padding: 10px 14px; color: #334155;">${safeSentAt} WIB</td>
             </tr>
           </table>
         </td>
       </tr>
       <tr>
-        <td style="padding: 24px 0 28px; font-size: 15px; line-height: 1.7; color: #1f2937; white-space: pre-wrap;">${safeMessage}</td>
+        <td style="padding: 0 28px 26px;">
+          <p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+            Pesan
+          </p>
+          <div style="padding: 14px 16px; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 14.5px; line-height: 1.65; color: #1e293b; white-space: pre-wrap;">${safeMessage}</div>
+        </td>
       </tr>
       <tr>
-        <td style="padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 12px; color: #9ca3af;">
-          Dikirim melalui formulir kontak portofolio. Balas email ini untuk langsung merespons ${safeName}.
+        <td style="padding: 14px 28px; background-color: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b;">
+          Balas email ini untuk langsung menghubungi ${safeName}.
         </td>
       </tr>
     </table>
