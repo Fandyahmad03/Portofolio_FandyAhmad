@@ -52,22 +52,19 @@ export default function Contact() {
     setStatus("loading");
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/Fandyfebrian7@gmail.com", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Accept: "application/json",
         },
         body: JSON.stringify({
           name: trimmedName,
           email: trimmedEmail,
           message: trimmedMessage,
-          waktu: new Date().toLocaleString("id-ID"),
-          _subject: "Pesan dari portofolio Fandy Ahmad",
-          _template: "table",
         }),
       });
-      const result: unknown = await response.json();
+
+      const result: unknown = await response.json().catch(() => null);
       const succeeded =
         typeof result === "object" &&
         result !== null &&
@@ -75,7 +72,18 @@ export default function Contact() {
         (result.success === true || result.success === "true");
 
       if (!response.ok || !succeeded) {
-        throw new Error(`FormSubmit gagal merespons dengan status ${response.status}.`);
+        const serverMessage =
+          typeof result === "object" &&
+          result !== null &&
+          "message" in result &&
+          typeof result.message === "string"
+            ? result.message
+            : "";
+
+        if (serverMessage) {
+          setValidationMessage(serverMessage);
+        }
+        throw new Error(serverMessage || `Permintaan gagal dengan status ${response.status}.`);
       }
 
       setStatus("success");
@@ -83,7 +91,7 @@ export default function Contact() {
       setEmail("");
       setMessage("");
     } catch (error) {
-      console.error("Gagal mengirim pesan melalui FormSubmit:", error);
+      console.error("Gagal mengirim pesan:", error);
       setStatus("error");
     }
   };
@@ -100,8 +108,8 @@ export default function Contact() {
             </h1>
             <p className="mt-5 max-w-md text-base leading-7 text-white/55">
               {language === "id"
-                ? "Kirim pesan melalui formulir ini. Pesan akan dikirim ke email saya melalui FormSubmit."
-                : "Send a message using this form. Your message will be sent to my email through FormSubmit."}
+                ? "Kirim pesan melalui formulir ini. Pesan akan langsung masuk ke email saya."
+                : "Send a message using this form. Your message will be delivered directly to my email."}
             </p>
             <Link href="/" className="mobile-hit-target mt-8 inline-flex items-center text-sm text-white/55 transition hover:text-white">
               <span aria-hidden="true">←</span>&nbsp; {language === "id" ? "Kembali ke beranda" : "Back to home"}
