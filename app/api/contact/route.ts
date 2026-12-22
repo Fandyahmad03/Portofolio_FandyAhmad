@@ -1,5 +1,5 @@
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
-const DEFAULT_TO_EMAIL = "Fandyfebrian7@gmail.com";
+const DEFAULT_TO_EMAIL = "fandyfebrian7@gmail.com";
 const DEFAULT_FROM_EMAIL = "Portfolio Contact <onboarding@resend.dev>";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -63,7 +63,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const toEmail = process.env.CONTACT_TO_EMAIL || DEFAULT_TO_EMAIL;
+  const toEmail = (process.env.CONTACT_TO_EMAIL || DEFAULT_TO_EMAIL).trim().toLowerCase();
   const fromEmail = process.env.RESEND_FROM_EMAIL || DEFAULT_FROM_EMAIL;
   const sentAt = new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" });
 
